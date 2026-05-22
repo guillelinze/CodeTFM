@@ -1,0 +1,178 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>VibeCode - BeatDrop</title>
+
+  <script src="https://cdn.jsdelivr.net/npm/lucide@0.263.0/dist/umd/lucide.min.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Share+Tech+Mono&family=Outfit:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/styles.css">
+</head>
+<body>
+  <div id="app" class="app-shell">
+    <aside class="sidebar">
+      <div class="brand">
+        <div class="brand-logo">
+          <span>WV</span>
+          <small>VibeCode</small>
+        </div>
+        <div>
+          <h1>VIBECODE</h1>
+          <p>SOLUTIONS S.L.</p>
+        </div>
+      </div>
+
+      <nav class="side-nav">
+        <button type="button" onclick="showView('feed')" class="side-link active" data-view="feed">
+          <i data-lucide="home"></i>
+          <span>FEED</span>
+        </button>
+        <button type="button" onclick="showView('upload')" class="side-link" data-view="upload">
+          <i data-lucide="upload"></i>
+          <span>SUBIR</span>
+        </button>
+        <button type="button" onclick="showView('profile')" class="side-link" data-view="profile">
+          <i data-lucide="user"></i>
+          <span>PERFIL</span>
+        </button>
+      </nav>
+
+      <button type="button" id="session-btn" onclick="showView('auth')" class="session-link">
+        <i data-lucide="log-in"></i>
+        <span>ENTRAR</span>
+      </button>
+    </aside>
+
+    <main class="content">
+      <section id="view-feed" class="view">
+        <div class="page-head">
+          <p class="eyebrow">// FEED ACTIVO</p>
+          <h2>ULTIMOS TRACKS</h2>
+          <p>DESCUBRE, ESCUCHA, COMPARTE.</p>
+          <div id="guest-actions" class="guest-actions">
+            <button type="button" class="btn danger" onclick="switchAuth('register'); showView('auth')">CREAR CUENTA</button>
+            <button type="button" class="btn outline" onclick="switchAuth('login'); showView('auth')">INICIAR SESION</button>
+          </div>
+        </div>
+        <div class="top-rule"></div>
+        <div id="posts-container" class="tracks-area"></div>
+      </section>
+
+      <section id="view-auth" class="view hidden">
+        <div class="auth-wrap">
+          <div class="auth-card">
+            <div class="auth-brand">
+              <div class="brand-logo large">
+                <span>WV</span>
+                <small>VibeCode</small>
+              </div>
+              <div>
+                <h2>VIBECODE</h2>
+                <p>// ACCESO RESTRINGIDO</p>
+              </div>
+            </div>
+
+            <div class="auth-tabs">
+              <button type="button" id="btn-login-tab" onclick="switchAuth('login')">ENTRAR</button>
+              <button type="button" id="btn-register-tab" onclick="switchAuth('register')">REGISTRARSE</button>
+            </div>
+
+            <form id="auth-form" onsubmit="handleAuth(event)" class="form-stack">
+              <div id="register-fields" class="hidden">
+                <input type="text" id="auth-name" placeholder="DJ Name">
+              </div>
+              <input type="email" id="auth-email" placeholder="email" required>
+              <input type="password" id="auth-pass" placeholder="password" required>
+              <button type="submit" class="btn danger full">
+                <span id="auth-btn-text">ENTRAR</span>
+              </button>
+            </form>
+          </div>
+        </div>
+      </section>
+
+      <section id="view-upload" class="view hidden">
+        <div class="upload-wrap">
+          <div class="page-head compact">
+            <p class="eyebrow">// NUEVO LANZAMIENTO</p>
+            <h2>SUBIR TRACK</h2>
+          </div>
+
+          <form onsubmit="handleUpload(event)" class="upload-form">
+            <label>
+              <span>TITULO *</span>
+              <input type="text" id="track-title" required>
+            </label>
+
+            <div class="form-row">
+              <label>
+                <span>GENERO</span>
+                <input type="text" id="track-genre" placeholder="Techno, House..." required>
+              </label>
+              <label>
+                <span>BPM</span>
+                <input type="number" id="track-bpm" placeholder="128">
+              </label>
+            </div>
+
+            <label>
+              <span>DESCRIPCION</span>
+              <textarea id="track-desc" rows="4"></textarea>
+            </label>
+
+            <label>
+              <span>AUDIO *</span>
+              <div id="audio-drop-zone" class="drop-zone">
+                <input type="file" id="track-audio" accept=".mp3,.wav,audio/mpeg,audio/wav" required>
+                <i data-lucide="upload"></i>
+                <p id="audio-file-label">ARRASTRA O SELECCIONA MP3 / WAV</p>
+              </div>
+            </label>
+
+            <button type="submit" class="btn danger full">PUBLICAR</button>
+          </form>
+        </div>
+      </section>
+
+      <section id="view-profile" class="view hidden">
+        <div class="profile-wrap">
+          <div class="profile-card">
+            <div class="profile-top">
+              <div class="avatar"><i data-lucide="disc-3"></i></div>
+              <div>
+                <p class="eyebrow">// DJ PROFILE</p>
+                <h2 id="profile-name">GUILLE</h2>
+                <p id="profile-email">@GUILLE</p>
+              </div>
+            </div>
+            <div class="profile-stats">
+              <span><b id="profile-tracks">0</b> TRACKS</span>
+              <span><b>0</b> SEGUIDORES</span>
+              <span><b>0</b> SIGUIENDO</span>
+              <span><b id="profile-likes">0</b> LIKES</span>
+            </div>
+            <button type="button" class="btn outline">EDITAR PERFIL</button>
+          </div>
+
+          <div class="profile-tabs">
+            <button class="active">TRACKS</button>
+            <button>LIKES</button>
+          </div>
+
+          <div class="empty-panel">
+            <p>SIN CONTENIDO TODAVIA</p>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <div id="toast" class="toast hidden">
+      <i data-lucide="circle-check"></i>
+      <span>Bienvenido</span>
+    </div>
+  </div>
+
+  <script src="assets/js/main.js"></script>
+</body>
+</html>
